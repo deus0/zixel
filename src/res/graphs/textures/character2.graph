@@ -18,6 +18,12 @@ roll long chance=50
 joint hip at=21,18.8,21,18
 joint chest of=hip at=0.8,9.9,0.4,9 start=-0.12
 joint head of=chest at=1.2,9.4,1.8,8.8 start=-0.26
+# where its face is on its head, and what it looks with
+joint face of=head at=0,0
+joint look of=head at=0,0
+joint tip of=head at=0,0
+# which way its hair is on its head
+wave side amount=0 middle=1
 joint foot at=18,3
 joint far_foot at=25.5,3
 joint toe of=foot at=3.8,-0.6
@@ -47,10 +53,37 @@ joint foot at=14,4.5,16,8,17,7,17,4 times=0.75
 joint far_foot at=26,9,28,11,27,8,27,5 times=0.75
 joint hand of=chest at=-3,-10,-6,-7,-8,-1,-7,3 times=0.75
 joint far_hand of=chest at=6,-5,7,-3,8,0,8,3 times=0.75
+# round to the other side: the picture is the new way already, its first pose still looks the old one
+flow turn frames=3 rate=16 once=1
+wave stream amount=0 middle=-16
+wave side amount=1 times=0.85 start=-0.25
+beat front from=0.3 to=0.6
+joint hip at=21,19.6,21,19,21,18.7
+joint chest of=hip at=-0.6,9.6,0,9.7,0.6,9.9
+joint head of=chest at=-1,9,0.2,9.2,1.1,9.4
+joint face of=head at=-1.4,0,-0.6,0,-0.2,0
+joint look of=head at=-5.4,0,-0.6,0,-0.4,0
+joint tip of=head at=-10.2,0,-4.6,0,0,0
+joint foot at=24,3,18.8,3,19,3
+joint far_foot at=18,3,23.6,3,24.5,3
+joint toe of=foot at=-3.6,-0.6,1,-1.4,3.4,-0.6
+joint far_toe of=far_foot at=-3.6,-0.6,1.6,-1.4,3.4,-0.6
+joint hand of=chest at=2,-10.6,-4,-9.8,-1.8,-10.6
+joint far_hand of=chest at=-4,-9.6,4.4,-9.8,4,-9.8
+# down from a leap: low on its knees, then up
+flow land frames=3 rate=12 once=1
+wave stream amount=-45 middle=-20 times=0.5 start=0.25
+joint hip at=20.4,12.4,20.6,14.6,21,17.2
+joint chest of=hip at=3.6,8.6,2.6,9.2,1.4,9.8
+joint head of=chest at=2.6,8,2,8.7,1.5,9.3
+joint foot at=17,3
+joint far_foot at=26.5,3
+joint hand of=chest at=-6.5,-6,-4.4,-8.6,-2.4,-10.4
+joint far_hand of=chest at=5.5,-5.5,5.2,-7.6,4.6,-9.4
 
 # behind it
-hair back on=head color=hair light=-0.16 locks=5 radius=4.8 length=15 width=4.4 fan=48 curl=16 turn=stream swing=13 times=2 shown=long
-hair spikes on=head color=hair light=-0.1 locks=5 radius=5 length=6.5 width=3.6 fan=80 curl=14 turn=-62 swing=8 lag=0.2 times=2
+hair back on=head color=hair light=-0.16 locks=5 radius=4.8 length=15 width=4.4 fan=48 curl=16 turn=stream swing=13 times=2 side=side shown=long
+hair spikes on=head color=hair light=-0.1 locks=5 radius=5 length=6.5 width=3.6 fan=80 curl=14 turn=-62 swing=8 side=side lag=0.2 times=2
 curve tails through=chest offset=-3.4,2.5 color=scarf width=2.6 tip=2 length=13 turn=stream swing=16 lag=0.35 times=2 shown=scarfed
 curve far_arm through=chest,far_elbow,far_hand color=coat light=-0.35 width=3.4,3,2.4 shade=0
 curve far_palm through=far_hand color=skin light=-0.3 width=2.8 tip=1.8 length=2.2 turn=20 shade=0 lag=0
@@ -62,13 +95,14 @@ curve boot through=foot,toe color=hide width=4.8,3
 curve body through=hip,chest color=coat width=4.4,8 shade=0.3
 curve coat through=hip color=coat offset=0,1.5 width=6 tip=8 length=8 turn=-9 swing=11 lag=0.25 times=2 ink=1 shown=coated
 box belt on=hip offset=0.3,1.6 size=6,1.6 color=hide
-box face on=head size=8,7.6 round=2.6 color=skin offset=0.7,-1.1
-box jaw on=head size=5,3 round=1 color=skin offset=2,-4.5
-box nose on=head size=1,1 color=skin offset=5.1,-3
+box face on=face size=8,7.6 round=2.6 color=skin offset=0.7,-1.1
+box jaw on=face size=5,3 round=1 color=skin offset=2,-4.5
+box nose on=tip size=1,1 color=skin offset=5.1,-3
 curve collar through=chest offset=0.4,3.4 color=scarf width=3.6 tip=3 length=1.5 turn=80 ink=1 shown=scarfed
-box eye on=head size=2,3 color=28,24,46 offset=2.5,-2
-box bright on=head size=1,1 color=shell offset=3,-1.5
-hair front on=head color=hair over=1 locks=5 radius=5 length=5 width=3 fan=75 curl=10 turn=4 swing=7 times=2 ink=1
+box eye on=look size=2,3 color=28,24,46 offset=2.5,-2
+box bright on=look size=1,1 color=shell offset=3,-1.5
+box other_eye on=look size=2,3 color=28,24,46 offset=-1.6,-2 shown=front
+hair front on=head color=hair over=1 locks=5 radius=5 length=5 width=3 fan=75 curl=10 turn=4 swing=7 lag=0.1 times=2 side=side ink=1
 curve arm through=chest,elbow,hand color=coat light=0.12 width=4,3.4,2.6 ink=1
 curve palm through=hand color=skin width=3 tip=2 length=2.4 turn=15 shade=0.2 lag=0
 outline color=28,24,46

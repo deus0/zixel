@@ -6,6 +6,11 @@ static void spawn_zixel_color_picks(ecs* world) {
         { "grass", zox_id(ColorComplement), zox_id(ColorMid), zox_id(ColorVivid) },
         { "stone", zox_id(ColorNeutral), zox_id(ColorMid), zox_id(ColorMuted) },
         { "sand", zox_id(ColorAnalogous), zox_id(ColorLight), zox_id(ColorMuted) },
+        // and the light of the other hues, for what has to be warm whatever the realm (sand.graph)
+        { "loam", zox_id(ColorBase), zox_id(ColorLight), zox_id(ColorMuted) },
+        { "clay", zox_id(ColorComplement), zox_id(ColorLight), zox_id(ColorMuted) },
+        { "ochre", zox_id(ColorTriadic), zox_id(ColorLight), zox_id(ColorMuted) },
+        { "chalk", zox_id(ColorSplit), zox_id(ColorLight), zox_id(ColorMuted) },
         { "pebble", zox_id(ColorNeutral), zox_id(ColorLight), zox_id(ColorMuted) },
         { "ore", zox_id(ColorTriadic), zox_id(ColorLight), zox_id(ColorVivid) },
         { "shell", zox_id(ColorNeutral), zox_id(ColorLight), zox_id(ColorVivid) },
