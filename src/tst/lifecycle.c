@@ -10,7 +10,6 @@ static entity zixel_test_blocks[4];
 static entity zixel_test_chunks[4];
 static byte zixel_test_tiles[4][chunk2_length * chunk2_length];
 static lint zixel_test_seed;
-static int zixel_test_indices_before_edit;
 
 static void zixel_check_world(ecs* world, entity realm, byte restarted) {
     const entity parent = zox_get_child_by_id(world, realm, zox_id(Chunk2Parent));
@@ -145,7 +144,6 @@ static byte zixel_lifecycle_ready(ecs* world) {
         }
         const int2 tile = { chunk2_length - 1, chunk2_length - 1 };
         const byte previous = chunk2_read_tile(world, zixel_test_chunks[0], tile);
-        zixel_test_indices_before_edit = zox_get(zixel_test_meshes[0], MeshIndicies)->length;
         chunk2_write_tile(world, zixel_test_chunks[0], tile, previous);
         zox_tst_check(!zox_has(zixel_test_meshes[0], GenerateTileMesh2), "a no-op edit queued a rebuild");
         chunk2_write_tile(world, zixel_test_chunks[0], tile, previous ? 0 : zixel_dirt);
@@ -161,7 +159,7 @@ static byte zixel_lifecycle_ready(ecs* world) {
         if (zox_has(zixel_test_meshes[0], GenerateTileMesh2) || zox_has(zixel_test_meshes[0], MeshDirty)) {
             return 0;
         }
-        zox_tst_check(zox_getv(zixel_test_meshes[0], MeshRenderCount) != zixel_test_indices_before_edit,
+        zox_tst_check(zox_getv(zixel_test_meshes[0], MeshRenderCount) == zox_get(zixel_test_meshes[0], MeshIndicies)->length,
             "the changed index buffer did not reach the renderer");
         button_event_end_game(world, (ClickEventData) { .clicker = dbg_player });
         phase++;

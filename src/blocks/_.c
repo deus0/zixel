@@ -5,21 +5,16 @@ enum {
     zixel_sand
 };
 
-#define zixel_soil_color (color) { 122, 82, 54, 255 }
-// how many in a hundred are their odd ones
-#define zixel_odd_soil 8
-#define zixel_odd_stone 7
-#define zixel_odd_sand 5
+#include "colors.c"
 
-#include "graphs.c"
-
+// a realm's tiles, each drawn by the graph of its name (res/graphs/textures), odd of a hundred its odd one
 static void spawn_zixel_blocks(ecs* world, entity realm, lint seed) {
-    spawn_block2_graph(world, realm, zixel_grass, seed_of(seed, "grass", 0), "grass",
-        (color) { 92, 158, 62, 255 }, zox_id(BlockGrass), zixel_graph_grass, zixel_odd_soil, 0);
-    spawn_block2_graph(world, realm, zixel_dirt, seed_of(seed, "dirt", 0), "dirt",
-        zixel_soil_color, zox_id(BlockSoil), zixel_graph_dirt, zixel_odd_soil, 0);
-    spawn_block2_graph(world, realm, zixel_stone, seed_of(seed, "stone", 0), "stone",
-        (color) { 120, 122, 132, 255 }, zox_id(BlockStone), zixel_graph_stone, zixel_odd_stone, 0);
-    spawn_block2_graph(world, realm, zixel_sand, seed_of(seed, "sand", 0), "sand",
-        (color) { 220, 194, 122, 255 }, zox_id(BlockSand), zixel_graph_sand, zixel_odd_sand, 0);
+    const struct { byte index; const char* name; entity kind; byte odd; } blocks[] = {
+        { zixel_grass, "grass", zox_id(BlockGrass), 8 }, { zixel_dirt, "dirt", zox_id(BlockSoil), 8 },
+        { zixel_stone, "stone", zox_id(BlockStone), 7 }, { zixel_sand, "sand", zox_id(BlockSand), 5 } };
+    for (size_t i = 0; i < sizeof(blocks) / sizeof(*blocks); i++) {
+        const char* name = blocks[i].name;
+        spawn_block2_graph(world, realm, blocks[i].index, seed_of(seed, name, 0), name, color_white, blocks[i].kind,
+            find_texture_graph(world, name), blocks[i].odd, 0);
+    }
 }

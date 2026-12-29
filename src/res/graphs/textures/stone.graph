@@ -1,0 +1,7 @@
+# stones with cracks between them, a bit of ore in an odd one
+texture stone size=16 tile=1
+fill color=stone
+cells color=stone light=-0.38 count=2 width=1.2 amount=0.1
+specks color=ore count=3 width=3 shown=odd
+edge color=stone light=-0.4 width=1 ragged=0.75
+corners round=3.5

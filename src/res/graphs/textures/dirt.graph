@@ -1,0 +1,9 @@
+# soil: darker and lighter bits, pebbles in an odd one, a dark rim where it's open
+texture dirt size=16 tile=1
+fill color=soil
+specks color=soil light=-0.16 count=3 width=3
+specks color=soil light=0.16 count=3 width=2
+specks color=pebble count=2 width=4 shown=odd
+edge color=soil light=-0.32 width=1 ragged=0.75
+corners round=3.5
+spill ragged=2.5

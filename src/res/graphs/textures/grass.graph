@@ -1,0 +1,10 @@
+# blades hanging over soil from an open top
+texture grass size=16 tile=1
+fill color=soil
+specks color=soil light=-0.16 count=3 width=3
+specks color=soil light=0.16 count=3 width=2
+specks color=pebble count=2 width=4 shown=odd
+edge color=soil light=-0.32 sides=left,right,bottom width=1 ragged=0.75
+edge color=grass sides=top width=4 ragged=3 amount=0.3
+corners round=3.5
+spill ragged=2.5

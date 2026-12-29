@@ -10,6 +10,7 @@ void zixel_blocks_spawn_system(iter* it) {
         zox_sys_o(GenerateCounter, counter);
         zox_sys_i(Seed, seed);
         generate_step_end(world, e, zox_id(GenerateBlocks), counter);
+        spawn_color_theme(world, e, seed_of(seed->value, "colors", 0));
         spawn_zixel_blocks(world, e, seed->value);
     }
     zox_sys_on_end();

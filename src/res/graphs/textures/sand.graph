@@ -1,0 +1,10 @@
+# soft ripples, a shell in an odd one, its top lit
+texture sand size=16 tile=1
+fill color=sand
+ripples count=2 amount=0.07
+specks color=sand light=-0.14 count=3 width=1
+specks color=shell count=1 width=3.5 shown=odd
+edge color=sand light=-0.2 sides=left,right,bottom width=0.9 ragged=0.6 amount=0.05
+edge color=sand light=0.13 sides=top width=1 ragged=1 amount=0.05
+corners round=3.5
+spill ragged=2.5
