@@ -1,0 +1,19 @@
+# a pine, narrow, its boughs in tiers. Six tiles high
+texture pine size=96
+swatch line color=28,24,46
+pick bark from=peat,slate,stone
+pick leaf from=moss,leaf,moss,dye unlike=bark
+roll tall chance=60
+joint root at=48,-2
+joint first at=48,24
+joint second at=49,41
+joint third at=48,57
+joint fourth at=48,71
+joint tip at=48,81
+curve trunk through=root,first,fourth color=bark width=9,7,3 shade=0.4
+outline color=line
+leaves skirt on=first size=54,20 count=100 width=6 color=leaf light=-0.14 seed=seed
+leaves lower on=second size=44,20 count=90 width=6 color=leaf light=-0.08 seed=seed
+leaves middle on=third size=34,20 count=75 width=5 color=leaf light=-0.04 seed=seed
+leaves upper on=fourth size=23,18 count=50 width=5 color=leaf seed=seed
+leaves peak on=tip size=12,18 count=26 width=4 color=leaf light=0.05 seed=seed shown=tall

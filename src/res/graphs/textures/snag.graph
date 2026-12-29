@@ -1,0 +1,19 @@
+# a dead tree, bare
+texture snag size=80
+swatch line color=28,24,46
+pick bark from=stone,peat,slate,ash
+roll forked chance=60
+joint root at=40,-2
+joint waist at=42,20
+joint fork at=39,38
+joint left at=20,56
+joint top at=46,68
+joint right at=60,48
+joint tip at=68,60
+joint twig at=12,48
+curve reach through=waist,right,tip color=bark light=-0.12 width=5,3,1.5 ink=1
+curve lean through=fork,left color=bark light=-0.08 width=5,2 ink=1 shown=forked
+curve twig through=fork,twig color=bark light=-0.12 width=3,1.5
+curve trunk through=root,waist,fork,top color=bark width=13,8,6,2 shade=0.4
+curve foot through=root color=bark light=-0.1 width=7 tip=3 length=9 turn=-80
+outline color=line

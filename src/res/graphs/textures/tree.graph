@@ -1,0 +1,25 @@
+# a broad tree, its trunk's foot on 0. Pixels of 112 by 112, seven tiles
+texture tree size=112
+swatch line color=28,24,46
+pick bark from=peat,slate,stone
+pick leaf from=leaf,moss,berry,dye unlike=bark
+roll bushy chance=60
+roll twiggy chance=60
+joint root at=55,-2
+joint waist at=57,22
+joint fork at=55,44
+joint left at=30,66
+joint right at=82,68
+joint top at=57,86
+joint twig at=76,36
+curve lean through=fork,left color=bark light=-0.15 width=8,4 ink=1
+curve reach through=fork,right color=bark light=-0.15 width=8,4 ink=1
+curve twig through=waist,twig color=bark light=-0.15 width=4,2 shown=twiggy
+curve trunk through=root,waist,fork,top color=bark width=17,11,10,5 shade=0.4
+curve foot through=root color=bark light=-0.1 width=9 tip=4 length=12 turn=82
+outline color=line
+leaves low on=left size=46,34 count=110 width=5 color=leaf light=-0.12 seed=seed
+leaves far on=right size=46,36 count=110 width=5 color=leaf light=-0.12 seed=seed
+leaves crown on=top size=66,42 count=190 width=5 color=leaf seed=seed
+leaves front on=fork offset=4,18 size=44,26 count=90 width=5 color=leaf light=-0.05 seed=seed shown=bushy
+leaves tuft on=twig offset=2,2 size=18,14 count=26 width=4 color=leaf seed=seed shown=twiggy

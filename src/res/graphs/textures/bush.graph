@@ -1,0 +1,8 @@
+# a bush, two tiles high
+texture bush size=48
+pick leaf from=leaf,moss,berry,straw
+roll wide chance=50
+joint low at=24,8
+leaves back on=low offset=-7,2 size=24,20 count=45 width=4 color=leaf light=-0.15 seed=seed shown=wide
+leaves side on=low offset=8,0 size=22,17 count=45 width=4 color=leaf light=-0.1 seed=seed
+leaves front on=low offset=0,2 size=32,24 count=80 width=4 color=leaf seed=seed

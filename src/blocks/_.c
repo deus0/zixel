@@ -18,3 +18,13 @@ static void spawn_zixel_blocks(ecs* world, entity realm, lint seed) {
             find_texture_graph(world, name), blocks[i].odd, 0);
     }
 }
+
+// what stands behind the ground: its graph by its name, the block it's on, its chance of a hundred spots, how many looks it has
+static void spawn_zixel_scenery(ecs* world, entity realm) {
+    const struct { const char* name; byte block, chance, looks; } kinds[] = {
+        { "tree", zixel_grass, 38, 4 }, { "pine", zixel_grass, 22, 3 }, { "bush", zixel_grass, 26, 3 }, { "snag", zixel_grass, 6, 2 },
+        { "snag", zixel_sand, 25, 2 } };
+    for (size_t i = 0; i < sizeof(kinds) / sizeof(*kinds); i++) {
+        spawn_scenery2_kind(world, realm, kinds[i].name, kinds[i].block, kinds[i].chance, find_texture_graph(world, kinds[i].name), kinds[i].looks);
+    }
+}
