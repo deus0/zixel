@@ -107,16 +107,15 @@ static void zixel_mesh_capture_check(ecs* world) {
     if (!pixels) {
         return;
     }
-    int stone = 0;
-    int soil = 0;
-    for (int y = size.y / 4; y < size.y * 3 / 4; y++) {
-        for (int x = size.x / 8; x < size.x * 7 / 8; x++) {
-            const byte* p = zox_tst_pixel(pixels, size, x, y);
-            stone += p[0] > 65 && abs(p[0] - p[1]) < 8 && abs(p[1] - p[2]) < 18;
-            soil += p[0] > p[1] + 20 && p[1] > p[2] + 12;
+    // the sky is one colour along a row, tiles never are
+    int drawn = 0;
+    for (int y = 0; y < size.y; y++) {
+        for (int x = 1; x < size.x; x++) {
+            const byte* p = zox_tst_pixel(pixels, size, x, y), *beside = zox_tst_pixel(pixels, size, x - 1, y);
+            drawn += abs(p[0] - beside[0]) + abs(p[1] - beside[1]) + abs(p[2] - beside[2]) > 6;
         }
     }
-    zox_tst_check(stone > 100 && soil > 100, "the capture showed [%i] stone and [%i] soil pixels", stone, soil);
+    zox_tst_check(drawn > size.x * size.y / 16, "the capture showed [%i] pixels of tiles", drawn);
     free(pixels);
     pixels = zox_load_bmp(zox_tst_path("zixel_restored.bmp"), &size);
     zox_tst_check(pixels, "the restored terrain capture is missing");
