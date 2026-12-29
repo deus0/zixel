@@ -78,7 +78,8 @@ static byte zixel_mesh_capture_ready(ecs* world) {
     }
     zox_tst_waiting = "the character and terrain together";
     const entity character = zox_get_link(world, dbg_player, CharacterLink);
-    if (!character || !zox_getv(character, MaterialGPULink) || !zox_getv(character, TextureGPULink)) {
+    const entity picture = character ? zox_get_link(world, character, MeshTextureLink) : 0;     // the frame it shows
+    if (!picture || !zox_getv(character, MaterialGPULink) || !zox_getv(picture, TextureGPULink)) {
         return 0;
     }
     if (phase == 1) {

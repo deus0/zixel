@@ -1,0 +1,57 @@
+# a small person, big headed, from the side: kept to learn from and to use again. Numbers are pixels of 32 by 32, y up
+texture chibi size=32
+
+# who it is, by its seed
+swatch pale color=246,206,164
+swatch tan color=222,170,122
+swatch brown color=170,114,76
+swatch dark color=116,76,54
+pick skin from=pale,tan,brown,dark
+pick hair from=wood,peat,straw,ash,rust
+pick shirt from=dye,cloth,leaf,berry
+pick hat from=cloth,berry,dye,leaf
+pick scarf from=berry,straw,dye,leaf
+pick trousers from=slate,hide,moss
+roll hatted chance=35
+roll long chance=45
+
+# what moves: a turn is a whole flow
+flow idle frames=8 rate=5
+wave bob amount=0.6 start=0.25 middle=-0.4
+wave fore_arm amount=3 middle=4
+beat blink from=0.7 to=0.85
+flow walk frames=8 stride=1.1
+wave bob amount=0.65 start=0.25 times=2 middle=0.65
+wave fore_leg amount=34
+wave back_leg amount=-34
+wave fore_knee amount=24 start=0.25 middle=24
+wave back_knee amount=24 start=0.75 middle=24
+wave fore_arm amount=-36 middle=4
+wave back_arm amount=36 middle=-4
+flow air frames=1
+wave fore_leg amount=0 middle=30
+wave back_leg amount=0 middle=-18
+wave fore_knee amount=0 middle=52
+wave back_knee amount=0 middle=24
+wave fore_arm amount=0 middle=-46
+wave back_arm amount=0 middle=50
+
+# its far side, then its near one over it
+limb back_arm color=shirt light=-0.35 position=15,14 size=4,8 turn=back_arm bend=-18 tip=3 tip_color=skin up=bob
+limb back_leg color=trousers light=-0.28 position=15,9 size=4.4,8.5 turn=back_leg bend=back_knee tip=2.6 toe=1.6 tip_color=peat
+limb fore_leg color=trousers position=16,9 size=4.4,8.5 turn=fore_leg bend=fore_knee tip=2.6 toe=1.6 tip_color=peat
+box body color=shirt position=11.5,7 size=9,9 round=2.5 amount=0.18 up=bob
+box belt color=hide position=12,7 size=8,1.2 up=bob
+box head color=skin position=10,14 size=13,12 round=4 amount=0.12 up=bob
+box hair color=hair position=9,21 size=13.5,7 round=3.5 amount=0.16 up=bob
+box nape color=hair position=9,18 size=5,5 round=2 amount=0.1 up=bob
+box locks color=hair position=9,14 size=5,9 round=2 amount=0.1 up=bob shown=long
+box fringe color=hair position=17,20 size=5,3 round=1 up=bob
+box scarf color=scarf position=11,13 size=10,2.4 round=1 amount=0.15 up=bob
+box tail color=scarf light=-0.12 position=8,12 size=4,2 up=bob
+box eye color=34,28,40 position=19,17 size=1.2,3 up=bob
+box lid color=skin position=19,18 size=1.2,2 up=bob shown=blink
+box crown color=hat position=9.5,23 size=13,6 round=3 amount=0.16 up=bob shown=hatted
+box brim color=hat light=-0.15 position=8,22 size=17,2 round=0.8 up=bob shown=hatted
+limb fore_arm color=shirt light=-0.2 position=15.5,13.5 size=3.6,8 turn=fore_arm bend=-22 tip=2.6 tip_color=skin up=bob
+outline color=34,28,40
