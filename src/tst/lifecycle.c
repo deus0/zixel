@@ -151,7 +151,7 @@ static byte zixel_lifecycle_ready(ecs* world) {
         chunk2_write_tile(world, zixel_test_chunks[0], tile, previous ? 0 : zixel_dirt);
         zox_tst_check(zox_has(zixel_test_meshes[0], GenerateTileMesh2), "a changed tile did not queue its mesh");
         for (int i = 1; i < 4; i++) {
-            zox_tst_check(!zox_has(zixel_test_meshes[i], GenerateTileMesh2), "an edit queued neighboring mesh [%i]", i);
+            zox_tst_check(zox_has(zixel_test_meshes[i], GenerateTileMesh2), "an edit in its corner left the mesh beside it [%i]", i);
         }
         phase++;
         return 0;
