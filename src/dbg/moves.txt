@@ -1,0 +1,26 @@
+# a player's moves, seen as one: stands, walks down its steps, stops, turns both ways, jumps standing and running
+#   bash bsh/tool.sh play_clip gam/zixel/dbg/moves.txt --game zixel
+wait 100
+hold d
+wait 110
+let d
+wait 50
+hold a
+wait 30
+let a
+hold d
+wait 12
+let d
+wait 40
+hold space
+wait 24
+let space
+wait 50
+hold a
+wait 30
+hold space
+wait 24
+let space
+wait 50
+let a
+wait 60
