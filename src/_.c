@@ -1,4 +1,6 @@
 #include "blocks/_.c"
+#include "eve/realm.c"
+#include "folk/_.c"
 #include "eve/_.c"
 #ifdef zox_tests
 #include "tst/_.c"
@@ -25,6 +27,10 @@ void import_zoxgame(ecs* world) {
     game_name = "zixel";
     zox_on_add(game_ui_players_ready_event, [none] players.PlayersReady);
     spawn_zixel_color_picks(world);
+    zox_components_folk(world);
+    spawn_prefabs_folk(world);
+    zox_systems_folk(world);
+    zox_events_folk(world);
     zox_events_zixel(world);
     zox_on_add(game_sky_screen_ready_event, [none] apps.ScreenReady);
 #ifdef zox_tests

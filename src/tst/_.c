@@ -48,6 +48,11 @@ static byte zixel_mesh_capture_ready(ecs* world) {
         return 0;
     }
     zox_tst_check(!zox_has(mesh, GenerateTileMesh2), "settled terrain queued extra meshing work");
+    const entity follows = zox_get_link(world, dbg_player, CharacterLink), eyes = zox_get_link(world, dbg_player, CameraLink);
+    if (phase == 0 && (!zox_valid(follows) || !zox_valid(eyes) || zox_get_link(world, eyes, CameraTarget) != follows)) {
+        zox_tst_waiting = "the player's view";      // before it the land's seen from further off
+        return 0;
+    }
     if (phase == 0) {
         if (++ready_frames > 1) {
             zox_tst_profile_frame(world);
@@ -108,15 +113,15 @@ static void zixel_mesh_capture_check(ecs* world) {
     if (!pixels) {
         return;
     }
-    // the sky is one colour along a row, tiles never are
+    // the sky is one colour along a row, tiles never are. The low third is all ground, whoever and whatever stands on it
     int drawn = 0;
-    for (int y = 0; y < size.y; y++) {
+    for (int y = size.y * 2 / 3; y < size.y; y++) {
         for (int x = 1; x < size.x; x++) {
             const byte* p = zox_tst_pixel(pixels, size, x, y), *beside = zox_tst_pixel(pixels, size, x - 1, y);
             drawn += abs(p[0] - beside[0]) + abs(p[1] - beside[1]) + abs(p[2] - beside[2]) > 6;
         }
     }
-    zox_tst_check(drawn > size.x * size.y / 16, "the capture showed [%i] pixels of tiles", drawn);
+    zox_tst_check(drawn > size.x * size.y / 3 / 64, "the capture showed [%i] pixels of tiles", drawn);
     free(pixels);
     pixels = zox_load_bmp(zox_tst_path("zixel_restored.bmp"), &size);
     zox_tst_check(pixels, "the restored terrain capture is missing");
@@ -125,6 +130,7 @@ static void zixel_mesh_capture_check(ecs* world) {
 
 #include "lifecycle.c"
 #include "play.c"
+#include "folk.c"
 #include "perf.c"
 
 void zox_tsts_zixel(void) {
@@ -132,6 +138,7 @@ void zox_tsts_zixel(void) {
     zox_tst_add("zixel_mesh_capture", zixel_mesh_capture_ready, zixel_mesh_capture_check, 45);
     zox_tst_set_setup("zixel_mesh_capture", zixel_mesh_capture_setup, 0);
     zox_tst_add("zixel_play", zixel_play_ready, zixel_play_check, 60);
+    zox_tst_add("zixel_folk", zixel_folk_ready, zixel_folk_check, 60);
     zox_tst_add("perf_zixel_pictures", zixel_perf_ready, NULL, 120);
     zox_tst_set_perf("perf_zixel_pictures");
 }

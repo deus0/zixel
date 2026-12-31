@@ -1,0 +1,19 @@
+# a wall someone built, long buried: courses of brick, every other one half a brick along. Boxes are over two tiles each way
+texture brick size=16 tile=1
+pick earth from=soil
+pick baked from=rust,clay,loam,wood unlike=earth
+box color=baked light=-0.42 position=0,0 size=16,16
+box color=baked position=0.5,0.5 size=7.5,3.5
+box color=baked light=-0.07 position=8.5,0.5 size=7.5,3.5
+box color=baked light=0.06 position=0,4.5 size=3.5,3.5
+box color=baked light=-0.12 position=4.5,4.5 size=7.5,3.5
+box color=baked light=0.06 position=12.5,4.5 size=3.5,3.5
+box color=baked light=0.03 position=0.5,8.5 size=7.5,3.5
+box color=baked light=0.09 position=8.5,8.5 size=7.5,3.5
+box color=baked position=0,12.5 size=3.5,3.5
+box color=baked light=-0.07 position=4.5,12.5 size=7.5,3.5
+box color=baked position=12.5,12.5 size=3.5,3.5
+specks color=baked light=-0.2 count=3 width=2
+specks color=moss count=3 width=4 shown=odd
+edge color=baked light=-0.5 width=1 ragged=0.75
+corners round=2

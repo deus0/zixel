@@ -1,0 +1,9 @@
+# the deep's rock: dark, split in long pieces, a bright rim where it's open
+texture slate size=16 tile=1
+fill color=slate
+cells color=slate light=-0.14 count=3 width=1 amount=0.12
+specks color=slate light=0.1 count=3 width=2
+specks color=ore light=-0.1 count=2 width=2 shown=odd
+edge color=slate light=0.3 width=1.2 ragged=1 amount=0.1
+corners round=2.5
+spill ragged=2

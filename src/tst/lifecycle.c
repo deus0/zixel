@@ -25,7 +25,7 @@ static void zixel_check_world(ecs* world, entity realm, byte restarted) {
             parents += zox_has(children.entities[i], Chunk2Parent);
         }
     }
-    zox_tst_check(definitions == 4 && parents == 1, "expected four definitions and one world, got [%i,%i]", definitions, parents);
+    zox_tst_check(definitions == zixel_blocks_end - 1 && parents == 1, "expected [%i] definitions and one world, got [%i,%i]", zixel_blocks_end - 1, definitions, parents);
     int populated = 0;
     int empty = 0;
     const char* names[] = { "grass", "dirt", "stone", "sand" };
@@ -60,7 +60,7 @@ static void zixel_check_world(ecs* world, entity realm, byte restarted) {
         byte tiles[chunk2_length * chunk2_length];
         to_array_TileNode(zox_get(chunk, TileNode), chunk2_depth, tiles);
         for (int j = 0; j < sizeof(tiles); j++) {
-            populated += tiles[j] > 0 && tiles[j] <= zixel_sand;
+            populated += tiles[j] > 0 && tiles[j] < zixel_blocks_end;
             empty += tiles[j] == 0;
         }
         if (restarted) {

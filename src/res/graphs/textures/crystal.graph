@@ -1,0 +1,12 @@
+# crystal in the deep: faces of one bright hue, lit lines between them, glints
+texture crystal size=16 tile=1
+swatch glint color=240,250,255
+pick gem from=ore,cloth,dye
+fill color=gem
+cells color=gem light=0.24 count=2 width=1 amount=0.32
+specks color=gem light=-0.2 count=2 width=4
+specks color=glint count=2 width=1.6
+specks color=glint count=3 width=3 shown=odd
+edge color=gem light=-0.35 width=1.2 ragged=0.5
+corners round=2.5
+spill ragged=2

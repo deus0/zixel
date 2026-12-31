@@ -1,0 +1,12 @@
+# clay in pockets of the soil: smooth, in bands, a crack or two where it dried
+texture clay size=16 tile=1
+pick earth from=soil
+pick wet from=clay,loam,ochre,rust unlike=earth
+fill color=wet
+ripples count=2 amount=0.05
+specks color=wet light=-0.18 count=2 width=5
+specks color=wet light=0.14 count=2 width=3
+cells color=wet light=-0.3 count=1 width=0.8 amount=0 shown=odd
+edge color=wet light=-0.3 width=1 ragged=0.5
+corners round=4.5
+spill ragged=3.5

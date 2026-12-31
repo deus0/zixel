@@ -1,0 +1,12 @@
+# a bubble's tail, in steps. Places are pixels of 16 by 16, y up, a box's its low corner: its top 5 are over the bubble's edge
+texture tail size=16
+
+swatch ink color=28,24,46
+swatch paper color=250,246,234
+
+box ink_a position=1,7 size=14,4 color=ink shade=0
+box ink_b position=3,4 size=10,4 color=ink shade=0
+box ink_c position=5,1 size=6,4 color=ink shade=0
+box paper_a position=3,9 size=10,6 color=paper shade=0
+box paper_b position=5,6 size=6,4 color=paper shade=0
+box paper_c position=7,3 size=2,4 color=paper shade=0

@@ -1,0 +1,13 @@
+# snow on the high hills: white with a little of the realm's light in it, blue in its hollows, hanging in lumps over what's under it
+texture snow size=16 tile=1
+swatch white color=236,242,250
+swatch shadow color=150,178,222
+pick cold from=ash,shell,chalk like=white lean=0.75
+fill color=cold
+specks color=shadow count=3 width=3
+specks color=white count=5 width=2
+specks color=shadow count=1 width=5 shown=odd
+edge color=shadow sides=left,right,bottom width=1.5 ragged=1.5 amount=0.05
+edge color=white sides=top width=2 ragged=1 amount=0.02
+corners round=4.5
+spill ragged=5

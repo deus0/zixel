@@ -23,10 +23,16 @@ static void zixel_blocks_generate_event(iter* it) {
 }
 
 #define zixel_tile_scale 0.5f
+#define zixel_gravity 30.0f
 #define zixel_chunks (int2) { 4, 2 }    // each way from the middle
 #define zixel_hill_frequency 0.03
 #define zixel_hill_height 36            // from the lowest valley to the highest hill, tiles
 #define zixel_sand_height -4            // ground this low is sand
+#define zixel_snow_height 3             // and this high has snow on it
+#define zixel_soil_depth 3
+#define zixel_slate_depth 5             // where the deep's rock starts, up to zixel_slate_rolls lower
+#define zixel_slate_rolls 3
+#define zixel_ruin_length 32            // columns, a wall's buried somewhere in each or none is
 
 // a side view: the ground's top tile in a column, hills rolling
 static int zixel_height_at(lint seed, int x) {
@@ -35,11 +41,54 @@ static int zixel_height_at(lint seed, int x) {
     return (int) floor((height - 0.45) * zixel_hill_height);
 }
 
+// 0 to 1, each use of it its own by its name
+static double zixel_noise(lint seed, const char* name, int x, int y, double frequency) {
+    const double from = 4096;       // as the hills'
+    return perlin_octaves(from + x, from + y, frequency, (uint) seed_of(seed, name, 0), 2) / 0.75;     // what two octaves add up to
+}
+
+// a pocket of something in what's round it: where its noise is over a least
+static byte zixel_vein(lint seed, const char* name, int2 tile, double frequency, double least) {
+    return zixel_noise(seed, name, tile.x, tile.y, frequency) > least;
+}
+
+// a buried wall: a few tiles long, its top a tile or two under the ground and broken, one in two lengths of the land
+static byte zixel_ruin_at(lint seed, int2 tile, int depth) {
+    const int part = (int) floorf(tile.x / (float) zixel_ruin_length);
+    const uint roll = (uint) seed_of(seed, "ruin", (uint) part);
+    const int wide = 5 + (roll >> 1) % 5, from = part * zixel_ruin_length + (roll >> 5) % (zixel_ruin_length - wide);
+    if (roll & 1 || tile.x < from || tile.x >= from + wide) {
+        return 0;
+    }
+    const uint broken = (uint) seed_of(seed, "ruin top", (uint) tile.x);
+    return depth >= 1 + (int) (broken % 3) && depth <= 5 + (int) (broken / 3 % 2);
+}
+
 static byte zixel_tile_at(lint seed, int2 tile) {
     const int height = zixel_height_at(seed, tile.x);
     const int depth = height - tile.y;
+    if (depth < 0) {
+        return 0;
+    }
     const byte sandy = height <= zixel_sand_height;
-    return depth < 0 ? 0 : depth == 0 ? (sandy ? zixel_sand : zixel_grass) : depth <= 3 ? (sandy ? zixel_sand : zixel_dirt) : zixel_stone;
+    if (zixel_ruin_at(seed, tile, depth)) {
+        return zixel_brick;
+    }
+    if (depth <= zixel_soil_depth) {
+        return sandy ? zixel_sand : height >= zixel_snow_height && depth <= 1 ? zixel_snow : depth == 0 ? zixel_grass :
+            zixel_vein(seed, "clay", tile, 0.13, 0.62) ? zixel_clay : zixel_dirt;
+    }
+    const int slate = zixel_slate_depth + (int) (zixel_noise(seed, "slate", tile.x, 0, 0.09) * zixel_slate_rolls);
+    if (depth >= slate) {
+        return zixel_vein(seed, "crystal", tile, 0.17, 0.58) ? zixel_crystal : zixel_slate;
+    }
+    return depth <= zixel_soil_depth + 2 && !sandy && zixel_vein(seed, "moss", tile, 0.1, 0.5) ? zixel_moss : zixel_stone;
+}
+
+// how far a body of a size can go from the middle
+static float2 zixel_edge(float2 size) {
+    const int2 chunks = zixel_chunks;
+    return (float2) { chunks.x * chunk2_length * zixel_tile_scale - size.x, chunks.y * chunk2_length * zixel_tile_scale };
 }
 
 static void spawn_zixel_terrain(ecs* world, entity realm) {

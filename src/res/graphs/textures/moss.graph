@@ -1,0 +1,11 @@
+# stone the damp got to: moss in its cracks and over its top
+texture moss size=16 tile=1
+fill color=stone
+cells color=moss count=2 width=2.4 amount=0.1
+specks color=moss light=0.12 count=4 width=4
+specks color=leaf count=2 width=2
+specks color=berry count=2 width=2 shown=odd
+edge color=stone light=-0.4 sides=left,right,bottom width=1 ragged=0.75
+edge color=moss light=0.1 sides=top width=3 ragged=2.5 amount=0.2
+corners round=3.5
+spill ragged=3

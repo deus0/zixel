@@ -1,5 +1,3 @@
-#include "realm.c"
-
 // the game's state changed (its core Dirty): at boot, the start menu
 void game_state_zixel(iter* it) {
     zox_sys_world();
@@ -14,12 +12,13 @@ void game_state_zixel(iter* it) {
             const entity realm = zox_get_link(world, e, RealmLink);
             if (zox_valid(realm) && !zox_get_child_by_id(world, realm, zox_id(Chunk2Parent))) {
                 spawn_zixel_terrain(world, realm);
+                spawn_folk_letters(world);
+                zox_setv(realm, FolkArrived, 0);
             }
         }
     }
 }
 
-#define zixel_gravity 30.0f
 #define zixel_view 14            // tiles, top to bottom
 
 // a player spawned: stood on the hill in the world's middle, it falls and jumps
@@ -37,12 +36,10 @@ void player_state_zixel(iter* it) {
         const entity realm = zox_get_link(world, zox_get_parent(world, e), RealmLink);
         const entity terrain = zox_get_child_by_id(world, realm, zox_id(Chunk2Parent));
         const float2 size = { 0.5f, 0.95f };    // its picture's body, its arms left out
-        const int2 chunks = zixel_chunks;
-        const float2 edge = { chunks.x * chunk2_length * zixel_tile_scale - size.x, chunks.y * chunk2_length * zixel_tile_scale };
         const float ground = (zixel_height_at(zox_getv(realm, Seed), 0) + 1) * zixel_tile_scale;
         set_tile_body(world, character, terrain, (float2) { zixel_tile_scale / 2, ground + size.y / 2 }, size);
         set_character2_jumper(world, character, zixel_gravity);
-        zox_setv(character, Bounds2D, edge);
+        zox_setv(character, Bounds2D, zixel_edge(size));
         set_player2_view(world, e, terrain, zixel_view);
     }
 }
