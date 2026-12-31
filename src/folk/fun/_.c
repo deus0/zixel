@@ -13,13 +13,12 @@ static int folk_flat(lint seed, int x, int way) {
     return far_off;
 }
 
-// the column where one lives: the flattest by its place. The middle one is close to where a player starts, to be met first
-static int folk_home(lint seed, int i) {
-    const int middle = folk_count / 2;
-    const int place = i == middle ? (seed_of(seed, "folk side", 0) & 1 ? folk_by_start : -folk_by_start) : (i - middle) * folk_apart;
-    const int strays = i == middle ? 2 : folk_strays;
-    int home = place, flattest = -1;
-    for (int x = place - strays; x <= place + strays; x++) {
+// the column where the one of a place lives: the flattest by it. Place 0 is close to where a player starts, to be met first
+static int folk_home(lint seed, int place) {
+    const int by = place ? place * folk_apart : (seed_of(seed, "folk side", 0) & 1 ? folk_by_start : -folk_by_start);
+    const int strays = place ? folk_strays : 2;
+    int home = by, flattest = -1;
+    for (int x = by - strays; x <= by + strays; x++) {
         const int flat = folk_flat(seed, x, -1) + folk_flat(seed, x, 1);
         if (flat > flattest) {
             flattest = flat;
@@ -29,8 +28,8 @@ static int folk_home(lint seed, int i) {
     return home;
 }
 
-// who lives at a home: each realm has them in another order, all of them there
-static byte folk_person_at(lint seed, int home) {
+// who lives at a place: each realm has them in another order, all of them once before the first again
+static byte folk_person_at(lint seed, int place) {
     byte order[folk_count];
     for (int i = 0; i < folk_count; i++) {
         order[i] = i;
@@ -41,7 +40,7 @@ static byte folk_person_at(lint seed, int home) {
         order[i] = order[j];
         order[j] = swapped;
     }
-    return order[home];
+    return order[place - floor_div(place, folk_count) * folk_count];
 }
 
 // the nearest player's character to a place, 0 none plays

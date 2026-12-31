@@ -8,7 +8,7 @@ static void zox_systems_folk(ecs* world) {
         folk_arrive_system,
         zoxp_spawn,
         pictures_waiting,
-        [out] zoxgame.FolkArrived,
+        [in] core.Seed,
         [none] realms.Realm
     );
     zox_system(

@@ -24,7 +24,10 @@ static void zixel_blocks_generate_event(iter* it) {
 
 #define zixel_tile_scale 0.5f
 #define zixel_gravity 30.0f
-#define zixel_chunks (int2) { 4, 2 }    // each way from the middle
+#define zixel_reach 3                   // columns of chunks made each way round a player
+#define zixel_rows (int2) { -2, 1 }     // of chunks, the land's from its deep to its sky
+#define zixel_most 100000               // tiles one can go each way, a place is less and less exact further out
+#define zixel_noise_from 1048576.0      // the noise's own middle: at its 0 it's a mirror, this far no one comes to it
 #define zixel_hill_frequency 0.03
 #define zixel_hill_height 36            // from the lowest valley to the highest hill, tiles
 #define zixel_sand_height -4            // ground this low is sand
@@ -36,15 +39,13 @@ static void zixel_blocks_generate_event(iter* it) {
 
 // a side view: the ground's top tile in a column, hills rolling
 static int zixel_height_at(lint seed, int x) {
-    const double from = 4096;       // the noise's own middle, past its mirror at 0
-    const double height = perlin_octaves(from + x, from, zixel_hill_frequency, (uint) seed_of(seed, "hills", 0), 3);
+    const double height = perlin_octaves(zixel_noise_from + x, zixel_noise_from, zixel_hill_frequency, (uint) seed_of(seed, "hills", 0), 3);
     return (int) floor((height - 0.45) * zixel_hill_height);
 }
 
 // 0 to 1, each use of it its own by its name
 static double zixel_noise(lint seed, const char* name, int x, int y, double frequency) {
-    const double from = 4096;       // as the hills'
-    return perlin_octaves(from + x, from + y, frequency, (uint) seed_of(seed, name, 0), 2) / 0.75;     // what two octaves add up to
+    return perlin_octaves(zixel_noise_from + x, zixel_noise_from + y, frequency, (uint) seed_of(seed, name, 0), 2) / 0.75;     // what two octaves add up to
 }
 
 // a pocket of something in what's round it: where its noise is over a least
@@ -87,13 +88,14 @@ static byte zixel_tile_at(lint seed, int2 tile) {
 
 // how far a body of a size can go from the middle
 static float2 zixel_edge(float2 size) {
-    const int2 chunks = zixel_chunks;
-    return (float2) { chunks.x * chunk2_length * zixel_tile_scale - size.x, chunks.y * chunk2_length * zixel_tile_scale };
+    return (float2) { zixel_most * zixel_tile_scale - size.x, -zixel_rows.x * chunk2_length * zixel_tile_scale };
 }
 
 static void spawn_zixel_terrain(ecs* world, entity realm) {
     const entity parent = spawn_chunk2_parent(world, realm);
-    const int2 chunks = zixel_chunks;
-    spawn_chunks2(world, parent, int2_multiply1(chunks, -1), int2_sub(chunks, int2_single(1)), zox_getv(realm, Seed), zixel_tile_at);
+    const int2 rows = zixel_rows;
+    // round where a player starts, the rest as it's come to
+    spawn_chunks2(world, parent, (int2) { -zixel_reach, rows.x }, (int2) { zixel_reach, rows.y }, zox_getv(realm, Seed), zixel_tile_at);
+    set_terrain2_streamed(world, parent, rows, zixel_tile_at);
     mesh_chunk2_parent(world, parent, spawn_tilemap2(world, realm), zixel_tile_scale);
 }

@@ -1,4 +1,4 @@
-// tst: zixel_folk, all the people live in a new realm, on the ground, and one talks to a player that comes by
+// tst: zixel_folk, those by the start live in a new realm, on the ground, and one talks to a player that comes by
 //  - its bubble has its name's line typed out and it faces the player, the next line comes as one stays, and it's gone as one leaves
 //  - screenshot (zixel_folk.bmp)
 //  - run: bash bsh/tst.sh zixel_folk --game zixel
@@ -30,22 +30,23 @@ static byte zixel_folk_ready(ecs* world) {
         case 0: {
             zox_tst_waiting = "the folk to stand on the ground";
             const entity realm = zox_get_link(world, local_game, RealmLink);
-            int count = 0, stood = 0;
+            int count = 0, homes = 0, stood = 0;
             zixel_folk_met = 0;     // the leftmost: who lives by the start has been talking already
             byte met[folk_count] = { 0 };
             zox_each_child(world, realm, zox_id(Folk), folk) {
                 count++;
                 met[zox_getv(folk, ByteValue)]++;
+                homes += abs(zox_getv(folk, FolkPlace)) <= 3;
                 stood += zox_getv(folk, Grounded) != 0;
                 if (!zixel_folk_met || zox_getv(folk, Position2).x < zox_getv(zixel_folk_met, Position2).x) {
                     zixel_folk_met = folk;
                 }
             }
-            if (count < folk_count || stood < count) {
+            if (homes < 7 || stood < count) {
                 return 0;
             }
             for (int i = 0; i < folk_count; i++) {
-                zox_tst_check(met[i] == 1, "[%s] lives here [%i] times", folk_people[i].name, met[i]);
+                zox_tst_check(met[i] <= 1, "[%s] lives here [%i] times", folk_people[i].name, met[i]);
             }
             const entity terrain = zox_get_child_by_id(world, realm, zox_id(Chunk2Parent));
             zox_each_child(world, realm, zox_id(Folk), one) {

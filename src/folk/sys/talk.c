@@ -38,7 +38,7 @@ void folk_talk_system(iter* it) {
         const entity character = zox_get_link(world, e, CharacterLink), realm = zox_get_link(world, zox_get_parent(world, e), RealmLink);
         const entity folk = state->value == zox_player_state_playing && is_npc2_prey(world, character) && zox_valid(realm) ?
             folk_beside(world, realm, zox_getv(character, Position2), talks) : 0;
-        if (bubble && folk != talks) {
+        if (bubble && (folk != talks || !folk)) {
             ui_pop_out(world, bubble);
             continue;       // the next one's once this one's closing
         }

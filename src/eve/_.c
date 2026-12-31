@@ -13,7 +13,6 @@ void game_state_zixel(iter* it) {
             if (zox_valid(realm) && !zox_get_child_by_id(world, realm, zox_id(Chunk2Parent))) {
                 spawn_zixel_terrain(world, realm);
                 spawn_folk_letters(world);
-                zox_setv(realm, FolkArrived, 0);
             }
         }
     }
@@ -40,6 +39,7 @@ void player_state_zixel(iter* it) {
         set_tile_body(world, character, terrain, (float2) { zixel_tile_scale / 2, ground + size.y / 2 }, size);
         set_character2_jumper(world, character, zixel_gravity);
         zox_setv(character, Bounds2D, zixel_edge(size));
+        set_streamer2(world, character, terrain, zixel_reach);
         set_player2_view(world, e, terrain, zixel_view);
     }
 }

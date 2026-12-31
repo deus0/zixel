@@ -1,14 +1,14 @@
 // one of the people at its home, stood on the ground
-static entity spawn_folk(ecs* world, entity realm, entity terrain, int home) {
+static entity spawn_folk(ecs* world, entity realm, entity terrain, int place) {
     const lint seed = zox_getv(realm, Seed);
-    const byte who = folk_person_at(seed, home);
+    const byte who = folk_person_at(seed, place);
     const folk_person* person = &folk_people[who];
     const entity graph = find_texture_graph(world, "character2");
     if (!graph) {
         zox_loge("the folk have no picture");
         return 0;
     }
-    const int x = folk_home(seed, home);
+    const int x = folk_home(seed, place);
     const float2 size = { 0.5f * person->size, 0.95f * person->size };
     const float ground = (zixel_height_at(seed, x) + 1) * zixel_tile_scale;
     const lint own = seed_of(seed, person->name, 0);
@@ -17,6 +17,7 @@ static entity spawn_folk(ecs* world, entity realm, entity terrain, int home) {
     set_ZoxName(world, e, person->name);
     zox_setv(e, Seed, own);         // its voice too
     zox_setv(e, ByteValue, who);
+    zox_setv(e, FolkPlace, place);
     zox_setv(e, Count, 0);
     zox_setv(e, Scale1, person->size);
     zox_setv(e, FolkGround, ((float2) { (x - folk_flat(seed, x, -1) + 0.5f) * zixel_tile_scale, (x + folk_flat(seed, x, 1) + 0.5f) * zixel_tile_scale }));

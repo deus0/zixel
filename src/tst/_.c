@@ -131,6 +131,7 @@ static void zixel_mesh_capture_check(ecs* world) {
 #include "lifecycle.c"
 #include "play.c"
 #include "folk.c"
+#include "stream.c"
 #include "perf.c"
 
 void zox_tsts_zixel(void) {
@@ -139,6 +140,7 @@ void zox_tsts_zixel(void) {
     zox_tst_set_setup("zixel_mesh_capture", zixel_mesh_capture_setup, 0);
     zox_tst_add("zixel_play", zixel_play_ready, zixel_play_check, 60);
     zox_tst_add("zixel_folk", zixel_folk_ready, zixel_folk_check, 60);
+    zox_tst_add("zixel_stream", zixel_stream_ready, zixel_stream_check, 60);
     zox_tst_add("perf_zixel_pictures", zixel_perf_ready, NULL, 120);
     zox_tst_set_perf("perf_zixel_pictures");
 }

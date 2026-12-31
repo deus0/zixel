@@ -12,7 +12,7 @@
 
 ![The player on a hill of grass, dirt and stone tiles](img/hills.png)
 
-Zixel is young. There are hills of grass, sand and snow to walk and jump over, with clay, moss, slate, crystal and old brick walls in the ground. Folk live on them, walk up to one and they talk. Digging is still to come.
+Zixel is young. There are endless hills of grass, sand and snow to walk and jump over, with clay, moss, slate, crystal and old brick walls in the ground. Folk live all along them, walk up to one and they talk. Digging is still to come.
 
 ## Download
 
