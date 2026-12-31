@@ -6,11 +6,11 @@
 
 # src is where the engine looks for a game
 link:
-	@ [ -f zox/makefile ] || git submodule update --init zox
-	@ bash -c 'source zox/bsh/devops/host.sh && link_folder ../../src zox/gam/zixel'
+	@ $(if $(wildcard zox/makefile),,git submodule update --init zox)
+	@ $(MAKE) -C zox game=zixel link
 
 test: link
-	@ cd zox && bash bsh/tst.sh all --game zixel --game-suite
+	@ $(MAKE) -C zox game=zixel test_game
 
 # or the rule under it would make it
 makefile: ;
