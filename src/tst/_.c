@@ -28,13 +28,13 @@ static byte zixel_mesh_capture_ready(ecs* world) {
     }
     const entity parent = zox_get_child_by_id(world, realm, zox_id(Chunk2Parent));
     const entity chunk = find_chunk2(world, parent, (int2) { -1, -1 });
-    const entity mesh = chunk ? zox_get_link(world, chunk, TileMesh2Link) : 0;
+    const entity mesh = chunk ? get_chunk2_mesh(world, chunk, zox_block_material_solid) : 0;
     if (!mesh) {
         zox_tst_waiting = "the terrain mesh child";
         return 0;
     }
-    const entity atlas = zox_get_link(world, mesh, MeshTextureLink);
     const entity material = zox_get_link(world, mesh, MaterialLink);
+    const entity atlas = zox_get_link(world, material, MeshTextureLink);
     if (!atlas || !zox_getv(atlas, TextureGPULink) || zox_has(atlas, TextureDirty)) {
         zox_tst_waiting = "the terrain atlas upload";
         return 0;
@@ -67,7 +67,7 @@ static byte zixel_mesh_capture_ready(ecs* world) {
         while (zox_children_next(children)) {
             for (int i = 0; i < children.count; i++) {
                 const entity child = children.entities[i];
-                const entity child_mesh = zox_get_link(world, child, TileMesh2Link);
+                const entity child_mesh = zox_has(child, Chunk2) ? get_chunk2_mesh(world, child, zox_block_material_solid) : 0;
                 if (child_mesh) {
                     vertices += zox_get(child_mesh, MeshVertices2D)->length;
                     indices += zox_get(child_mesh, MeshIndicies)->length;
@@ -132,10 +132,12 @@ static void zixel_mesh_capture_check(ecs* world) {
 #include "play.c"
 #include "folk.c"
 #include "stream.c"
+#include "water.c"
 #include "perf.c"
 
 void zox_tsts_zixel(void) {
     zox_tst_add("zixel_tilemap_lifecycle", zixel_lifecycle_ready, zixel_lifecycle_check, 45);
+    zox_tst_add("zixel_water", zixel_water_ready, zixel_water_check, 45);
     zox_tst_add("zixel_mesh_capture", zixel_mesh_capture_ready, zixel_mesh_capture_check, 45);
     zox_tst_set_setup("zixel_mesh_capture", zixel_mesh_capture_setup, 0);
     zox_tst_add("zixel_play", zixel_play_ready, zixel_play_check, 60);

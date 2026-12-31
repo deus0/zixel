@@ -18,8 +18,6 @@ void game_state_zixel(iter* it) {
     }
 }
 
-#define zixel_view 14            // tiles, top to bottom
-
 // a player spawned: stood on the hill in the world's middle, it falls and jumps
 void player_state_zixel(iter* it) {
     zox_sys_world();

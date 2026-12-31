@@ -17,9 +17,9 @@ static int folk_flat(lint seed, int x, int way) {
 static int folk_home(lint seed, int place) {
     const int by = place ? place * folk_apart : (seed_of(seed, "folk side", 0) & 1 ? folk_by_start : -folk_by_start);
     const int strays = place ? folk_strays : 2;
-    int home = by, flattest = -1;
+    int home = by, flattest = -2;
     for (int x = by - strays; x <= by + strays; x++) {
-        const int flat = folk_flat(seed, x, -1) + folk_flat(seed, x, 1);
+        const int flat = zixel_is_wet(seed, x) ? -1 : folk_flat(seed, x, -1) + folk_flat(seed, x, 1);     // dry if there's any
         if (flat > flattest) {
             flattest = flat;
             home = x;

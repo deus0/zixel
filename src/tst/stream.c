@@ -53,7 +53,7 @@ static byte zixel_stream_ready(ecs* world) {
     const int chunks_count = chunks->size, folk_met = folk->size;
     int meshing = 0;
     for (size_t i = 0; i < chunks->size; i++) {
-        const entity mesh = zox_get_link(world, chunks->data[i], TileMesh2Link);
+        const entity mesh = get_chunk2_mesh(world, chunks->data[i], zox_block_material_solid);
         meshing += !mesh || zox_has(mesh, GenerateTileMesh2) || zox_has(mesh, MeshDirty);
     }
     dispose_entity_array_d(chunks);
@@ -90,7 +90,8 @@ static byte zixel_stream_ready(ecs* world) {
             break;
         case 3:
             zox_tst_waiting = "one who lives out there";
-            if (!zixel_stream_met(world, realm, zixel_stream_goes / folk_apart)) {
+            if (!zixel_stream_met(world, realm, zixel_stream_goes / folk_apart) && !zixel_stream_met(world, realm, zixel_stream_goes / folk_apart - 1) &&
+                !zixel_stream_met(world, realm, zixel_stream_goes / folk_apart + 1)) {      // a place under water has no one
                 return 0;
             }
             snprintf(zox_screenshot_request, sizeof(zox_screenshot_request), "%s", zox_tst_path("zixel_stream.bmp"));

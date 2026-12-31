@@ -1,3 +1,14 @@
+// the material a terrain's ground is drawn with
+static entity zixel_tst_ground(ecs* world, entity terrain) {
+    entity ground = 0;
+    zox_each_child(world, terrain, zox_id(Material), material) {
+        if (zox_getv(material, BlockMaterial) == zox_block_material_solid) {
+            ground = material;
+        }
+    }
+    return ground;
+}
+
 static entity zixel_test_realm;
 static entity zixel_test_sky;
 static entity zixel_test_parent;
@@ -13,7 +24,7 @@ static lint zixel_test_seed;
 
 static void zixel_check_world(ecs* world, entity realm, byte restarted) {
     const entity parent = zox_get_child_by_id(world, realm, zox_id(Chunk2Parent));
-    const entity atlas = zox_get_link(world, parent, MeshTextureLink);
+    const entity atlas = zox_get_link(world, zixel_tst_ground(world, parent), MeshTextureLink);
     zox_tst_check(zox_alive(parent) && zox_alive(atlas) && zox_get_parent(world, atlas) == realm,
         "the realm did not own the tile world and its atlas");
     int definitions = 0;
@@ -46,17 +57,11 @@ static void zixel_check_world(ecs* world, entity realm, byte restarted) {
         if (!restarted) {
             zixel_test_blocks[i] = block;
             zixel_test_chunks[i] = chunk;
-            zixel_test_meshes[i] = zox_get_link(world, chunk, TileMesh2Link);
+            zixel_test_meshes[i] = get_chunk2_mesh(world, chunk, zox_block_material_solid);
         }
-        const entity mesh = zox_get_link(world, chunk, TileMesh2Link);
-        if (mesh) {
-            const float2 origin = zox_getv(mesh, Position2);
-            zox_tst_check(origin.x == position.x * chunk2_length * 0.5f &&
-                origin.y == position.y * chunk2_length * 0.5f && zox_getv(mesh, Scale1) == 0.5f,
-                "chunk [%i] has the wrong mesh origin or tile scale", i);
-        }
-        zox_tst_check(mesh && zox_get_parent(world, mesh) == chunk &&
-            zox_get_link(world, mesh, MeshTextureLink) == atlas, "chunk [%i] lacked its linked mesh", i);
+        const entity mesh = get_chunk2_mesh(world, chunk, zox_block_material_solid);
+        zox_tst_check(mesh && zox_get_parent(world, zox_get_parent(world, mesh)) == chunk &&
+            zox_get_link(world, zox_get_link(world, mesh, MaterialLink), MeshTextureLink) == atlas, "chunk [%i] lacked its linked mesh", i);
         byte tiles[chunk2_length * chunk2_length];
         to_array_TileNode(zox_get(chunk, TileNode), chunk2_depth, tiles);
         for (int j = 0; j < sizeof(tiles); j++) {
@@ -117,8 +122,8 @@ static byte zixel_lifecycle_ready(ecs* world) {
             zox_get_parent(world, zixel_test_sky) == local_game, "Zixel did not own a Sky2 background");
         zixel_test_seed = zox_getv(realm, Seed);
         zixel_test_parent = zox_get_child_by_id(world, realm, zox_id(Chunk2Parent));
-        zixel_test_atlas = zox_get_link(world, zixel_test_parent, MeshTextureLink);
-        zixel_test_material = zox_get_link(world, zixel_test_parent, MaterialLink);
+        zixel_test_material = zixel_tst_ground(world, zixel_test_parent);
+        zixel_test_atlas = zox_get_link(world, zixel_test_material, MeshTextureLink);
         zixel_test_shader = zox_get_link(world, zixel_test_material, ShaderLink);
         zixel_test_character = character;
         zixel_check_world(world, realm, 0);

@@ -17,15 +17,15 @@ static byte folk_has_ground(ecs* world, entity terrain, lint seed, int place) {
         find_chunk2(world, terrain, chunk2_world_to_chunk((int2) { x + folk_strolls, y }));
 }
 
-// the place nearest to a player that no one's at yet, 0 there's none
-static byte folk_place_empty(ecs* world, const entity* players, int count, const entity_array_d* folk, int* empty) {
+// the place nearest to a player that no one's at yet, on dry land, 0 there's none
+static byte folk_place_empty(ecs* world, const entity* players, int count, const entity_array_d* folk, lint seed, int* empty) {
     float nearest = folk_comes + 0.5f;
     byte found = 0;
     for (int i = 0; i < count; i++) {
         const int by = (int) roundf(zox_getv(players[i], Position2).x / zixel_tile_scale / folk_apart);
         for (int place = by - folk_comes / folk_apart; place <= by + folk_comes / folk_apart; place++) {
             const float away = folk_away(world, players, count, place);
-            byte taken = away >= nearest;
+            byte taken = away >= nearest || zixel_is_wet(seed, folk_home(seed, place));      // no one lives under water
             for (size_t j = 0; j < folk->size && !taken; j++) {
                 taken = zox_getv(folk->data[j], FolkPlace) == place;
             }
@@ -70,7 +70,7 @@ void folk_arrive_system(iter* it) {
             }
         }
         int place;
-        if (!waiting && folk_place_empty(world, players, count, folk, &place) && folk_has_ground(world, terrain, seed->value, place)) {
+        if (!waiting && folk_place_empty(world, players, count, folk, seed->value, &place) && folk_has_ground(world, terrain, seed->value, place)) {
             spawn_folk(world, e, terrain, place);
         }
         dispose_entity_array_d(folk);

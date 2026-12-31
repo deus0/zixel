@@ -10,9 +10,9 @@
 
 [**Download**](#download) · [Play](#play) · [Build](#build-from-source) · [Layout](#layout)
 
-![The player on a hill of grass, dirt and stone tiles](img/hills.png)
+![The player leaping out of a pool of water, hills and clouds behind](img/hills.png)
 
-Zixel is young. There are endless hills of grass, sand and snow to walk and jump over, with clay, moss, slate, crystal and old brick walls in the ground. Folk live all along them, walk up to one and they talk. Digging is still to come.
+Zixel is young. There are endless hills of grass, sand and snow to walk and jump over, with clay, moss, slate, crystal and old brick walls in the ground, and water to swim in where it's low. More hills stand far behind under drifting clouds. Folk live all along them, walk up to one and they talk. Digging is still to come.
 
 ## Download
 
@@ -24,7 +24,7 @@ The newest build of each platform is on the [releases](https://github.com/deus0/
 | :--- | :--- |
 | A, D | walk |
 | Shift | run |
-| Space | jump, a little over three tiles high |
+| Space | jump, a little over three tiles high; in water, swim up and leap out |
 
 ## Build from Source
 

@@ -9,6 +9,7 @@ enum {
     zixel_slate,
     zixel_crystal,
     zixel_brick,
+    zixel_water,
     zixel_blocks_end
 };
 
@@ -27,6 +28,7 @@ static void spawn_zixel_blocks(ecs* world, entity realm, lint seed) {
         spawn_block2_graph(world, realm, blocks[i].index, seed_of(seed, name, 0), name, color_white, blocks[i].kind,
             find_texture_graph(world, name), blocks[i].odd, 0);
     }
+    spawn_block2_liquid(world, realm, zixel_water, seed_of(seed, "water", 0), "water", 0);
 }
 
 // what stands behind the ground: its graph by its name, the block it's on, its chance of a hundred spots, how many looks it has

@@ -24,6 +24,8 @@ static void zixel_blocks_generate_event(iter* it) {
 
 #define zixel_tile_scale 0.5f
 #define zixel_gravity 30.0f
+#define zixel_view 14                   // tiles, top to bottom
+static const color_rgb zixel_haze = { 150, 194, 226 };      // the sky's, over what's far off
 #define zixel_reach 3                   // columns of chunks made each way round a player
 #define zixel_rows (int2) { -2, 1 }     // of chunks, the land's from its deep to its sky
 #define zixel_most 100000               // tiles one can go each way, a place is less and less exact further out
@@ -32,6 +34,8 @@ static void zixel_blocks_generate_event(iter* it) {
 #define zixel_hill_height 36            // from the lowest valley to the highest hill, tiles
 #define zixel_sand_height -4            // ground this low is sand
 #define zixel_snow_height 3             // and this high has snow on it
+#define zixel_sea_height -5             // the top tile of the water in every valley lower than it
+#define zixel_start_dry 10              // columns either side of the world's middle that are over the water, then it slopes to it
 #define zixel_soil_depth 3
 #define zixel_slate_depth 5             // where the deep's rock starts, up to zixel_slate_rolls lower
 #define zixel_slate_rolls 3
@@ -40,7 +44,12 @@ static void zixel_blocks_generate_event(iter* it) {
 // a side view: the ground's top tile in a column, hills rolling
 static int zixel_height_at(lint seed, int x) {
     const double height = perlin_octaves(zixel_noise_from + x, zixel_noise_from, zixel_hill_frequency, (uint) seed_of(seed, "hills", 0), 3);
-    return (int) floor((height - 0.45) * zixel_hill_height);
+    const int start = zixel_sea_height + 1 - int_max(0, abs(x) - zixel_start_dry) / 2;
+    return int_max((int) floor((height - 0.45) * zixel_hill_height), start);
+}
+
+static byte zixel_is_wet(lint seed, int x) {
+    return zixel_height_at(seed, x) < zixel_sea_height;
 }
 
 // 0 to 1, each use of it its own by its name
@@ -69,7 +78,7 @@ static byte zixel_tile_at(lint seed, int2 tile) {
     const int height = zixel_height_at(seed, tile.x);
     const int depth = height - tile.y;
     if (depth < 0) {
-        return 0;
+        return tile.y <= zixel_sea_height ? zixel_water : 0;
     }
     const byte sandy = height <= zixel_sand_height;
     if (zixel_ruin_at(seed, tile, depth)) {
@@ -91,11 +100,54 @@ static float2 zixel_edge(float2 size) {
     return (float2) { zixel_most * zixel_tile_scale - size.x, -zixel_rows.x * chunk2_length * zixel_tile_scale };
 }
 
+// the hills far behind, two rows of them: each its own, the further the higher and longer
+typedef struct {
+    const char* name;
+    double frequency;
+    int least, most;        // tiles up
+    int snow;               // this high has snow on it
+} zixel_far_hills;
+static const zixel_far_hills zixel_low_backdrop = { "backdrop near", 0.022, -16, 8, 5 };
+static const zixel_far_hills zixel_high_backdrop = { "backdrop far", 0.012, -14, 24, 15 };
+
+static byte zixel_far_tile(lint seed, int2 tile, const zixel_far_hills* hills) {
+    const double noise = perlin_octaves(zixel_noise_from + tile.x, zixel_noise_from, hills->frequency, (uint) seed_of(seed, hills->name, 0), 3);
+    const int height = hills->least + (int) floor(clampf((float) (noise - 0.2) / 0.5f, 0, 1) * (hills->most - hills->least));
+    const int depth = height - tile.y;
+    return depth < 0 ? 0 : height >= hills->snow && depth <= 1 ? zixel_snow : depth == 0 ? zixel_grass : zixel_dirt;
+}
+
+static byte zixel_low_tile_at(lint seed, int2 tile) {
+    return zixel_far_tile(seed, tile, &zixel_low_backdrop);
+}
+
+static byte zixel_high_tile_at(lint seed, int2 tile) {
+    return zixel_far_tile(seed, tile, &zixel_high_backdrop);
+}
+
+static void spawn_zixel_backdrop(ecs* world, entity realm, entity terrain, entity atlas, Tile2At tile_at, float depth, byte haze) {
+    const int2 rows = { -1, 1 };
+    const entity e = spawn_backdrop2(world, terrain, rows, tile_at);
+    spawn_chunks2(world, e, (int2) { -zixel_reach, rows.x }, (int2) { zixel_reach, rows.y }, zox_getv(realm, Seed), tile_at);
+    mesh_backdrop2(world, e, atlas, zixel_tile_scale, depth, (color) { zixel_haze.r, zixel_haze.g, zixel_haze.b, haze });
+}
+
+static void spawn_zixel_clouds(ecs* world, entity realm) {
+    const Clouds2 clouds = { .count = 14, .looks = 5, .nearest = 12, .furthest = 22, .low = 1, .high = 20, .field = 60,
+        .pixel = zixel_tile_scale / 16, .view = zixel_view * zixel_tile_scale / 2 };     // at 90 degrees half as far as it's high
+    spawn_clouds2(world, realm, find_texture_graph(world, "cloud"), &clouds);
+}
+
 static void spawn_zixel_terrain(ecs* world, entity realm) {
     const entity parent = spawn_chunk2_parent(world, realm);
     const int2 rows = zixel_rows;
     // round where a player starts, the rest as it's come to
     spawn_chunks2(world, parent, (int2) { -zixel_reach, rows.x }, (int2) { zixel_reach, rows.y }, zox_getv(realm, Seed), zixel_tile_at);
     set_terrain2_streamed(world, parent, rows, zixel_tile_at);
-    mesh_chunk2_parent(world, parent, spawn_tilemap2(world, realm), zixel_tile_scale);
+    const entity atlas = spawn_tilemap2(world, realm);
+    mesh_chunk2_liquid(world, parent, find_block2(world, realm, zixel_water));
+    mesh_chunk2_parent(world, parent, atlas, zixel_tile_scale);
+    spawn_zixel_backdrop(world, realm, parent, atlas, zixel_low_tile_at, 2.5f, 95);
+    spawn_zixel_backdrop(world, realm, parent, atlas, zixel_high_tile_at, 8, 165);
+    spawn_zixel_clouds(world, realm);
 }
